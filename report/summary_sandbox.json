@@ -1,0 +1,44 @@
+{
+  "model_name": "california-housing-gbr",
+  "model_version": "1",
+  "run_id": "12b32109b89642bba360aab81dc42942",
+  "test_rmse": 0.4627151420891773,
+  "test_mae": 0.3056569043933033,
+  "test_r2": 0.8366118469319221,
+  "train_r2": 0.9216502551535406,
+  "shap_base_value": 2.071923925407655,
+  "shap_additivity_max_error_50": 1.0880185641326534e-14,
+  "shap_additivity_max_error_test": 2.1316282072803006e-14,
+  "shap_global_ranking": [
+    "Latitude",
+    "Longitude",
+    "MedInc",
+    "AveOccup",
+    "AveRooms",
+    "HouseAge",
+    "Population",
+    "AveBedrms"
+  ],
+  "top3_overlap_counts": {
+    "0": 0,
+    "1": 2,
+    "2": 22,
+    "3": 26
+  },
+  "districts_full_top3_agreement": 26,
+  "median_spearman": 0.9047619047619048,
+  "lime_median_local_r2": 0.3547291643833795,
+  "lime_distinct_top3_sets_counts": {
+    "1": 31,
+    "2": 12,
+    "3": 6,
+    "4": 1
+  },
+  "lime_districts_same_top3_all_seeds": 31,
+  "lime_mean_modal_top3_share": 0.8740000000000001,
+  "example_disagree_district": 3638,
+  "example_agree_district": 13082,
+  "example_unstable_district": 16160,
+  "shap_ms_per_district": 0.9556582600001207,
+  "lime_ms_per_district": 54.50794584200003
+}

@@ -1,0 +1,6 @@
+__pycache__/
+outputs/
+mlruns/
+*.db
+data/
+.venv/

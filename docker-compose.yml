@@ -1,0 +1,48 @@
+# X2 stack: MLflow (tracking + registry) and the FastAPI inference service.
+#   docker compose up -d --build mlflow api      # start the services
+#   docker compose run --rm trainer              # train, register @champion, log explanations
+#   curl -X POST localhost:8000/reload           # API picks up the new @champion
+x-app: &app
+  build: .
+  image: x2-shap-vs-lime:latest
+  environment:
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+  depends_on:
+    mlflow:
+      condition: service_healthy
+
+services:
+  mlflow:
+    image: x2-shap-vs-lime:latest
+    build: .
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts --serve-artifacts
+      --allowed-hosts mlflow,mlflow:5000,localhost,localhost:5000,127.0.0.1,127.0.0.1:5000
+    ports: ["5000:5000"]
+    volumes: [mlflow-data:/mlflow]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+
+  trainer:
+    <<: *app
+    profiles: ["train"]
+    command: ["python", "-m", "x2.pipeline"]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      X2_OUT: /app/outputs
+      X2_HOUSING_CSV: ${X2_HOUSING_CSV:-}
+    volumes:
+      - ./outputs:/app/outputs
+      - ./data:/app/data:ro
+
+volumes:
+  mlflow-data:
